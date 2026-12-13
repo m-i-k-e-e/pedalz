@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Pedalz
+GenericName=Guitar pedalboard
+Comment=Guitar pedalboard (distortion, overdrive, acoustic simulator, modulation, reverb, looper) for the iRig HD 2 and other audio interfaces
+Exec=pedalz
+Icon=pedalz
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=guitar;pedalboard;pedal;distortion;overdrive;effect;
+StartupWMClass=pedalz

@@ -1,0 +1,23 @@
+[package]
+name = "pedalz"
+version = "0.1.0"
+edition = "2021"
+description = "Pedalz: a guitar pedalboard for Linux (standalone, low-latency, works with the iRig HD 2)"
+license = "MIT"
+
+[dependencies]
+# Pure-Rust GUI. The Wayland/X11/GL libraries are dlopen()ed at runtime, so no -dev packages are needed.
+eframe = { version = "0.31", default-features = false, features = ["glow", "wayland", "x11", "default_fonts"] }
+
+# reads the .nam model files (JSON)
+serde_json = "1"
+
+[build-dependencies]
+cc = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

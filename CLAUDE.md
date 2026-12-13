@@ -44,6 +44,9 @@ The AMP/CAB switches and models are **not** in presets on purpose. No real amp/c
 ## Active flow strip (`main.rs` `flow_strip`)
 One line above the IN/OUT meters: GUITAR > the pedals that are on (chain order; `fx_active` = card logic, NS-2 MUTE counts as on) > AMP > CAB > LOOP when active > OUT; chips open the pedal. A new pedal needs a short name in `SHORT` there (next to `FX_TITLES`/`FX_COLORS`).
 
+## Web site (`docs/`, GitHub Pages)
+Static site, English (`docs/index.html`) and French (`docs/fr/index.html`), shared `docs/style.css`, images in `docs/img/` (screenshots of the app taken with `--no-models` and a scratch `XDG_CONFIG_HOME`, so no local path or model status shows; cropped and quantised with PIL). Served from branch `main`, folder `/docs` (Settings > Pages); `.nojekyll` is there. The download button points to `https://github.com/m-i-k-e-e/pedalz/releases/latest/download/pedalz-linux-x86_64`: the user attaches `dist/pedalz-linux-x86_64` (a copy of `dist/pedalz`, needs glibc 2.39+) to a GitHub release; keep the file name. Keep the site in step with README.md (same pedals, same claims, both languages). Never put model files, the Boss PDFs or local paths on it.
+
 ## Adding a pedal: places that must change together
 `params.rs` (enum `P` appended at the end, `COUNT`, `ALL`, `key`, `default_value`, `is_switch` for its bypass, `FX_*` id, `FX_COUNT`, `FX_NAMES`, `DEFAULT_CHAIN`,
 an `expandN` for the previous chain length, `parse_chain`, `legacy_chain`; chain ids are stored 4 bits each, so at most 16 pedals), `pedalboard.rs` (field, `snap_parameters`, dispatch),
@@ -61,6 +64,6 @@ New pedals start OFF. Anything that is not a sound (input trim, tuner, engine sw
 
 ## Conventions
 - The user writes English and French: answer in the language of the last message.
-- The app is not a git repository: do not commit.
+- The folder is a git repository (remote `origin` = github.com/m-i-k-e-e/pedalz, branch `main`) but the user does the committing and pushing: do not commit or push unless asked. `.gitignore` keeps the model files out; never add them.
 - Real-time audio code must not allocate or lock: `process_in_place` and `Switcher::tick` are the model.
 - Python that reads untrusted files: `python3 -I` (but numpy scripts cannot use `-I`).
